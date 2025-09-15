@@ -25,5 +25,5 @@ function requestHandler(req, res) {
 const server = http.createServer(requestHandler)
 
 server.listen(PORT, HOSTNAME, () => {
-    console.log(`Server running at http://${HOSTNAME}:${PORT}`);
+    console.log(`Server running at http://${HOSTNAME}:${PORT}`)
 })

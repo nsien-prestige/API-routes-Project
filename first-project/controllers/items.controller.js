@@ -38,7 +38,7 @@ function getItemById(req, res) {
 
 
 function createItem(req, res) {
-    const body = [];
+    const body = []
 
     req.on('data', (chunk) => {
         body.push(chunk)
@@ -48,15 +48,15 @@ function createItem(req, res) {
         const itemData = Buffer.concat(body).toString()
         let newItem;
         try {
-            newItem = JSON.parse(itemData);
+            newItem = JSON.parse(itemData)
         } catch (err) {
-            return sendResponse(res, 400, false, null, "Invalid JSON format in request body");
+            return sendResponse(res, 400, false, null, "Invalid JSON format in request body")
         }
 
         // Validation: required fields
         const { id, name, price, size } = newItem;
         if (!id || !name || !price || !size) {
-            return sendResponse(res, 400, false, null, "Missing required fields: id, name, price, size!");
+            return sendResponse(res, 400, false, null, "Missing required fields: id, name, price, size!")
         }
 
         fs.readFile(itemsDbPath, "utf8", (err, data) => {
@@ -83,7 +83,7 @@ function createItem(req, res) {
 
 function updateItem(req, res) {
     const itemId = req.url.split("/")[2]
-    const body = [];
+    const body = []
 
     req.on('data', chunk => {
         body.push(chunk)
@@ -94,14 +94,14 @@ function updateItem(req, res) {
 
         let detailsToUpdate;
         try {
-            detailsToUpdate = JSON.parse(itemData);
+            detailsToUpdate = JSON.parse(itemData)
         } catch (err) {
-            return sendResponse(res, 400, false, null, "Invalid JSON format in request body");
+            return sendResponse(res, 400, false, null, "Invalid JSON format in request body")
         }
 
         // Validation: prevent empty update
         if (Object.keys(detailsToUpdate).length === 0) {
-            return sendResponse(res, 400, false, null, "Request body is empty, nothing to update");
+            return sendResponse(res, 400, false, null, "Request body is empty, nothing to update")
         }
 
 
