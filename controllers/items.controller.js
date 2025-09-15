@@ -54,9 +54,9 @@ function createItem(req, res) {
         }
 
         // Validation: required fields
-        const { id, title, author, year } = newItem;
-        if (!id || !title || !author || !year) {
-            return sendResponse(res, 400, false, null, "Missing required fields: id, title, author, year!");
+        const { id, name, price, size } = newItem;
+        if (!id || !name || !price || !size) {
+            return sendResponse(res, 400, false, null, "Missing required fields: id, name, price, size!");
         }
 
         fs.readFile(itemsDbPath, "utf8", (err, data) => {
