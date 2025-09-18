@@ -1,29 +1,39 @@
 const http = require('http')
+const fs = require('fs')
+const path = require('path')
 
-const { sendResponse } = require('./utils/items.utils')
-const { getAllItems, getItemById, createItem, updateItem, deleteItem } = require('./controllers/items.controller')
-
-const HOSTNAME = 'localhost'
 const PORT = 8000
+const HOSTNAME = 'localhost'
 
 function requestHandler(req, res) {
-    if (req.url === '/items/' && req.method === 'GET') {
-        getAllItems(req, res)
-    } else if (req.url.startsWith('/items/') && req.method === 'GET') {
-        getItemById(req, res)
-    } else if (req.url === '/items' && req.method === 'POST') {
-        createItem(req, res)
-    } else if (req.url.startsWith('/items/') && req.method === 'PATCH') {
-        updateItem(req, res)
-    } else if (req.url.startsWith('/items/') && req.method === 'DELETE') {
-        deleteItem(req, res)
-    } else {
-        sendResponse(res, 404, false, null, "Route not found")
+    let filePath = path.join(__dirname, req.url)
+
+    if (req.url === '/') {
+        filePath = path.join(__dirname, 'index.html')
     }
+
+    // Only serve .html files; if not => show 404.html
+    if (path.extname(filePath) !== '.html') {
+        filePath = path.join(__dirname, '404.html')
+    }
+
+    // Try to read the requested file
+    fs.readFile(filePath, (err, data) => {
+        if (err) {
+            // If file not found or any error => show 404.html
+            fs.readFile(path.join(__dirname, '404.html'), (err, notFoundPage) => {
+                res.writeHead(404, { 'Content-Type': 'text/html' })
+                res.end(notFoundPage)
+            })
+        } else {
+            res.writeHead(200, { 'Content-Type': 'text/html' })
+            res.end(data)
+        }
+    })
 }
 
-const server = http.createServer(requestHandler)
 
+const server = http.createServer(requestHandler)
 server.listen(PORT, HOSTNAME, () => {
     console.log(`Server running at http://${HOSTNAME}:${PORT}`)
 })
